@@ -4,6 +4,18 @@ const themeButton = document.querySelector('.theme-button');
 const year = document.getElementById('year');
 const scrollTopButton = document.querySelector('.scroll-top');
 const navLinks = navigation ? Array.from(navigation.querySelectorAll('a[href^="#"]')) : [];
+const isEnglish = document.documentElement.lang === 'en';
+const menuLabels = isEnglish
+  ? { open: 'Open menu', close: 'Close menu' }
+  : { open: 'Ouvrir le menu', close: 'Fermer le menu' };
+
+document.querySelectorAll('[data-language-link]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const target = new URL(link.getAttribute('href'), window.location.href);
+    target.hash = window.location.hash;
+    link.href = target.href;
+  });
+});
 
 function closeMenu() {
   if (!menuButton || !navigation) return;
@@ -11,7 +23,7 @@ function closeMenu() {
   navigation.classList.remove('is-open');
   document.body.classList.remove('nav-open');
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+  menuButton.setAttribute('aria-label', menuLabels.open);
 }
 
 if (menuButton && navigation) {
@@ -19,7 +31,7 @@ if (menuButton && navigation) {
     const isOpen = navigation.classList.toggle('is-open');
     document.body.classList.toggle('nav-open', isOpen);
     menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    menuButton.setAttribute('aria-label', isOpen ? menuLabels.close : menuLabels.open);
   });
 
   navLinks.forEach((link) => {
@@ -37,7 +49,9 @@ function applyTheme(theme) {
   if (themeButton) {
     themeButton.setAttribute(
       'aria-label',
-      theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'
+      theme === 'dark'
+        ? (isEnglish ? 'Switch to light mode' : 'Activer le thème clair')
+        : (isEnglish ? 'Switch to dark mode' : 'Activer le thème sombre')
     );
   }
 }
