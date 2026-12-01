@@ -113,3 +113,28 @@ function handleScrollState() {
 window.addEventListener('scroll', handleScrollState, { passive: true });
 window.addEventListener('resize', handleScrollState);
 handleScrollState();
+
+const workCarousel = document.getElementById('work-carousel');
+const workPrevious = document.querySelector('.work-prev');
+const workNext = document.querySelector('.work-next');
+
+if (workCarousel && workPrevious && workNext) {
+  const cards = Array.from(workCarousel.querySelectorAll('.work-card'));
+
+  function updateWorkCarousel() {
+    workPrevious.disabled = workCarousel.scrollLeft <= 1;
+    workNext.disabled = workCarousel.scrollLeft + workCarousel.clientWidth >= workCarousel.scrollWidth - 1;
+  }
+
+  function moveWorkCarousel(direction) {
+    if (cards.length < 2) return;
+    const cardStep = cards[1].offsetLeft - cards[0].offsetLeft;
+    workCarousel.scrollBy({ left: cardStep * direction, behavior: 'smooth' });
+  }
+
+  workPrevious.addEventListener('click', () => moveWorkCarousel(-1));
+  workNext.addEventListener('click', () => moveWorkCarousel(1));
+  workCarousel.addEventListener('scroll', updateWorkCarousel, { passive: true });
+  window.addEventListener('resize', updateWorkCarousel);
+  updateWorkCarousel();
+}
