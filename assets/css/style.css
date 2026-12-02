@@ -1336,6 +1336,20 @@ h3 {
   cursor: pointer;
 }
 
+.contact-form .button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.contact-form-error {
+  margin: 0;
+  color: #ffaaaa;
+}
+
+.contact-form-error[hidden] {
+  display: none;
+}
+
 .contact-alternative {
   margin: 0;
   overflow-wrap: anywhere;

@@ -9,6 +9,46 @@ const menuLabels = isEnglish
   ? { open: 'Open menu', close: 'Close menu' }
   : { open: 'Ouvrir le menu', close: 'Fermer le menu' };
 
+const contactForm = document.querySelector('.contact-form[data-recaptcha-site-key]');
+
+if (contactForm) {
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const errorMessage = contactForm.querySelector('.contact-form-error');
+
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!contactForm.reportValidity() || submitButton.disabled) return;
+
+    errorMessage.hidden = true;
+    submitButton.disabled = true;
+
+    if (!window.grecaptcha || typeof window.grecaptcha.ready !== 'function') {
+      errorMessage.hidden = false;
+      submitButton.disabled = false;
+      return;
+    }
+
+    window.grecaptcha.ready(() => {
+      window.grecaptcha.execute(contactForm.dataset.recaptchaSiteKey, { action: 'contact' })
+        .then((token) => {
+          let tokenField = contactForm.querySelector('[name="g-recaptcha-response"]');
+          if (!tokenField) {
+            tokenField = document.createElement('input');
+            tokenField.type = 'hidden';
+            tokenField.name = 'g-recaptcha-response';
+            contactForm.appendChild(tokenField);
+          }
+          tokenField.value = token;
+          contactForm.submit();
+        })
+        .catch(() => {
+          errorMessage.hidden = false;
+          submitButton.disabled = false;
+        });
+    });
+  });
+}
+
 document.querySelectorAll('.language-switch a').forEach((link) => {
   const destination = new URL(link.getAttribute('href'), document.baseURI);
 
