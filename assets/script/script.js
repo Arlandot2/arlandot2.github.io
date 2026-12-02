@@ -9,9 +9,17 @@ const menuLabels = isEnglish
   ? { open: 'Open menu', close: 'Close menu' }
   : { open: 'Ouvrir le menu', close: 'Fermer le menu' };
 
-document.querySelectorAll('[data-language-link]').forEach((link) => {
+document.querySelectorAll('.language-switch a').forEach((link) => {
+  const destination = new URL(link.getAttribute('href'), document.baseURI);
+
+  if (window.location.protocol === 'file:') {
+    link.href = new URL('index.html', destination).href;
+  }
+
+  if (!link.hasAttribute('data-language-link')) return;
+
   link.addEventListener('click', () => {
-    const target = new URL(link.getAttribute('href'), window.location.href);
+    const target = new URL(link.href);
     target.hash = window.location.hash;
     link.href = target.href;
   });
