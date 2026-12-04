@@ -14,38 +14,72 @@ const contactForm = document.querySelector('.contact-form[data-recaptcha-site-ke
 if (contactForm) {
   const submitButton = contactForm.querySelector('button[type="submit"]');
   const errorMessage = contactForm.querySelector('.contact-form-error');
+  const recaptchaScript = document.querySelector('script[data-recaptcha-script]');
 
-  contactForm.addEventListener('submit', (event) => {
+  function waitForRecaptcha() {
+    return new Promise((resolve, reject) => {
+      let timeoutId;
+
+      function cleanup() {
+        clearTimeout(timeoutId);
+        recaptchaScript?.removeEventListener('load', handleLoad);
+        recaptchaScript?.removeEventListener('error', handleError);
+      }
+
+      function handleError() {
+        cleanup();
+        reject(new Error('reCAPTCHA unavailable'));
+      }
+
+      function handleLoad() {
+        if (!window.grecaptcha || typeof window.grecaptcha.ready !== 'function') {
+          handleError();
+          return;
+        }
+        window.grecaptcha.ready(() => {
+          cleanup();
+          resolve();
+        });
+      }
+
+      timeoutId = setTimeout(handleError, 20000);
+
+      if (window.grecaptcha && typeof window.grecaptcha.ready === 'function') {
+        handleLoad();
+      } else if (recaptchaScript) {
+        recaptchaScript.addEventListener('load', handleLoad, { once: true });
+        recaptchaScript.addEventListener('error', handleError, { once: true });
+      } else {
+        handleError();
+      }
+    });
+  }
+
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!contactForm.reportValidity() || submitButton.disabled) return;
 
     errorMessage.hidden = true;
     submitButton.disabled = true;
 
-    if (!window.grecaptcha || typeof window.grecaptcha.ready !== 'function') {
+    try {
+      await waitForRecaptcha();
+      const token = await window.grecaptcha.execute(contactForm.dataset.recaptchaSiteKey, { action: 'contact' });
+      if (!token) throw new Error('Empty reCAPTCHA token');
+
+      let tokenField = contactForm.querySelector('[name="g-recaptcha-response"]');
+      if (!tokenField) {
+        tokenField = document.createElement('input');
+        tokenField.type = 'hidden';
+        tokenField.name = 'g-recaptcha-response';
+        contactForm.appendChild(tokenField);
+      }
+      tokenField.value = token;
+      contactForm.submit();
+    } catch {
       errorMessage.hidden = false;
       submitButton.disabled = false;
-      return;
     }
-
-    window.grecaptcha.ready(() => {
-      window.grecaptcha.execute(contactForm.dataset.recaptchaSiteKey, { action: 'contact' })
-        .then((token) => {
-          let tokenField = contactForm.querySelector('[name="g-recaptcha-response"]');
-          if (!tokenField) {
-            tokenField = document.createElement('input');
-            tokenField.type = 'hidden';
-            tokenField.name = 'g-recaptcha-response';
-            contactForm.appendChild(tokenField);
-          }
-          tokenField.value = token;
-          contactForm.submit();
-        })
-        .catch(() => {
-          errorMessage.hidden = false;
-          submitButton.disabled = false;
-        });
-    });
   });
 }
 
