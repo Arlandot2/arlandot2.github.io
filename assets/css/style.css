@@ -1350,17 +1350,6 @@ h3 {
   display: none;
 }
 
-.contact-alternative {
-  margin: 0;
-  overflow-wrap: anywhere;
-  font-size: .9rem;
-}
-
-.contact-alternative a {
-  color: #78e0d1;
-  text-decoration: underline;
-}
-
 .button-outline-light {
   border-color: #45646a;
   color: #eff8f6;
