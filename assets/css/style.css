@@ -632,9 +632,11 @@ h3 {
 .particle-dot:nth-child(6) { top: 35%; right: 18%; animation-delay: -2s; }
 .particle-dot:nth-child(7) { bottom: 23%; left: 39%; animation-delay: -4s; }
 .particle-dot:nth-child(8) { bottom: 34%; right: 10%; animation-delay: -6s; }
+.particle-dot:nth-child(9) { top: 62%; left: 16%; animation-delay: -1s; }
 .particle-dot:nth-child(6)::after { animation-delay: -2s; }
 .particle-dot:nth-child(7)::after { animation-delay: -4s; }
 .particle-dot:nth-child(8)::after { animation-delay: -6s; }
+.particle-dot:nth-child(9)::after { animation-delay: -1s; }
 
 @keyframes particle-drift {
   to { translate: 0 12px; }
