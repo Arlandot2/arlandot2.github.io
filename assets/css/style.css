@@ -441,7 +441,7 @@ h3 {
 }
 
 .button-primary {
-  background: var(--accent);
+  background: #0c8178;
   color: #fff;
 }
 
@@ -547,7 +547,7 @@ h3 {
 
 :root[data-theme="dark"] #services::before {
   filter: none;
-  opacity: .32;
+  opacity: 0.1;
 }
 
 #services > .container {
@@ -1301,8 +1301,8 @@ h3 {
 }
 
 .contact-card .button-primary {
-  background: #5edac8;
-  color: #09272c;
+  background: #0c8178;
+  color: #fff;
 }
 
 .contact-recruiter {
