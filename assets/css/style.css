@@ -527,6 +527,29 @@ h3 {
   background: var(--surface);
 }
 
+#realisations {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+#realisations::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--accent);
+  opacity: .22;
+  -webkit-mask: url("../images/backgroun%20section%202.png") center top / cover no-repeat;
+  mask: url("../images/backgroun%20section%202.png") center top / cover no-repeat;
+}
+
+:root[data-theme="dark"] #realisations::before {
+  opacity: .3;
+}
+
 .section-heading {
   display: flex;
   flex-direction: column;
