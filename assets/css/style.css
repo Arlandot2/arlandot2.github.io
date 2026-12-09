@@ -314,6 +314,7 @@ h3 {
 
 .hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   background:
     linear-gradient(115deg, rgba(12, 129, 120, .1), transparent 38%),
@@ -321,6 +322,8 @@ h3 {
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   min-height: 690px;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
@@ -550,7 +553,7 @@ h3 {
   opacity: 0.1;
 }
 
-.service-particles {
+.hero-particles {
   position: absolute;
   inset: 0;
   z-index: 0;
