@@ -610,10 +610,11 @@ h3 {
 }
 
 .particle-dot {
-  width: 5px;
-  height: 5px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: currentColor;
+  box-shadow: 0 0 10px currentColor;
   opacity: .7;
   animation: particle-glow 7s ease-in-out infinite;
 }
@@ -632,7 +633,7 @@ h3 {
 .particle-dot:nth-child(6) { top: 35%; right: 18%; animation-delay: -2s; }
 .particle-dot:nth-child(7) { bottom: 23%; left: 39%; animation-delay: -4s; }
 .particle-dot:nth-child(8) { bottom: 34%; right: 10%; animation-delay: -6s; }
-.particle-dot:nth-child(9) { top: 62%; left: 16%; animation-delay: -1s; }
+.particle-dot:nth-child(9) { top: 56%; left: 4%; animation-delay: -1s; }
 .particle-dot:nth-child(6)::after { animation-delay: -2s; }
 .particle-dot:nth-child(7)::after { animation-delay: -4s; }
 .particle-dot:nth-child(8)::after { animation-delay: -6s; }
@@ -643,8 +644,8 @@ h3 {
 }
 
 @keyframes particle-glow {
-  0%, 76%, 100% { opacity: .35; }
-  83% { opacity: .9; }
+  0%, 76%, 100% { opacity: .65; }
+  83% { opacity: 1; }
 }
 
 @keyframes particle-ripple {
