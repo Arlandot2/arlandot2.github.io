@@ -550,6 +550,104 @@ h3 {
   opacity: 0.1;
 }
 
+.service-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--accent);
+}
+
+.particle {
+  position: absolute;
+  display: block;
+  opacity: .3;
+  animation: particle-drift 14s ease-in-out infinite alternate;
+}
+
+.particle-triangle {
+  top: 12%;
+  left: 6%;
+  width: 34px;
+  height: 30px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.particle-ring {
+  top: 8%;
+  right: 8%;
+  width: 46px;
+  height: 46px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  animation-delay: -5s;
+}
+
+.particle-square {
+  bottom: 20%;
+  left: 10%;
+  width: 27px;
+  height: 27px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  transform: rotate(25deg);
+  animation-delay: -8s;
+}
+
+.particle-hexagon {
+  right: 5%;
+  bottom: 15%;
+  width: 31px;
+  height: 28px;
+  background: currentColor;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  animation-delay: -3s;
+}
+
+.particle-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .7;
+  animation: particle-glow 7s ease-in-out infinite;
+}
+
+.particle-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  animation: particle-ripple 7s ease-out infinite;
+}
+
+.particle-dot:nth-child(5) { top: 18%; left: 30%; }
+.particle-dot:nth-child(6) { top: 35%; right: 18%; animation-delay: -2s; }
+.particle-dot:nth-child(7) { bottom: 23%; left: 39%; animation-delay: -4s; }
+.particle-dot:nth-child(8) { bottom: 34%; right: 10%; animation-delay: -6s; }
+.particle-dot:nth-child(6)::after { animation-delay: -2s; }
+.particle-dot:nth-child(7)::after { animation-delay: -4s; }
+.particle-dot:nth-child(8)::after { animation-delay: -6s; }
+
+@keyframes particle-drift {
+  to { translate: 0 12px; }
+}
+
+@keyframes particle-glow {
+  0%, 76%, 100% { opacity: .35; }
+  83% { opacity: .9; }
+}
+
+@keyframes particle-ripple {
+  0%, 76% { opacity: 0; scale: .45; }
+  78% { opacity: .55; scale: .6; }
+  94%, 100% { opacity: 0; scale: 2.2; }
+}
+
 #services > .container {
   position: relative;
   z-index: 1;
