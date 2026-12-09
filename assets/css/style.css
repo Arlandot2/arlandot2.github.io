@@ -538,16 +538,21 @@ h3 {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  background: var(--accent);
-  opacity: .22;
-  -webkit-mask: url("../images/backgroun%20section%202.png") center top / cover no-repeat;
-  mask: url("../images/backgroun%20section%202.png") center top / cover no-repeat;
+  background: url("../images/backgroun%20section%202.png") center top / cover no-repeat;
+  filter: brightness(0);
+  opacity: .24;
 }
 
 :root[data-theme="dark"] #services::before {
-  opacity: .3;
+  filter: none;
+  opacity: .32;
+}
+
+#services > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-heading {
