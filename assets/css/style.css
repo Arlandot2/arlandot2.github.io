@@ -697,6 +697,31 @@ h3 {
   color: var(--muted);
 }
 
+#realisations {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#realisations::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../images/Cadre%20graphique%20aqua%20sym%C3%A9trique.png") center / cover no-repeat;
+  opacity: .07;
+}
+
+:root[data-theme="dark"] #realisations::before {
+  opacity: .12;
+}
+
+#realisations > .container {
+  position: relative;
+  z-index: 1;
+}
+
 #realisations .section-heading {
   min-height: 129px;
 }
