@@ -527,13 +527,14 @@ h3 {
 }
 
 .section-soft {
-  background: var(--surface);
-}
-
-#services {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  background: var(--surface);
+  --section-glow: rgba(12, 129, 120, .23);
+}
+
+#services {
   background: var(--surface-soft);
 }
 
@@ -551,6 +552,29 @@ h3 {
 :root[data-theme="dark"] #services::before {
   filter: none;
   opacity: 0.1;
+}
+
+:root[data-theme="dark"] .section-soft {
+  --section-glow: rgba(94, 218, 200, .25);
+}
+
+.section-soft::after {
+  content: "";
+  position: absolute;
+  top: -210px;
+  left: 50%;
+  z-index: 0;
+  width: min(100%, 1050px);
+  height: 430px;
+  pointer-events: none;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, var(--section-glow), transparent 72%);
+  animation: section-glow 8s ease-in-out infinite alternate;
+}
+
+@keyframes section-glow {
+  from { opacity: .3; }
+  to { opacity: 1; }
 }
 
 .hero-particles {
@@ -654,7 +678,7 @@ h3 {
   94%, 100% { opacity: 0; scale: 2.2; }
 }
 
-#services > .container {
+.section-soft > .container {
   position: relative;
   z-index: 1;
 }
@@ -1495,7 +1519,13 @@ h3 {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 18px;
+}
+
+.footer-links-label {
+  color: #b9cbd0;
+  white-space: nowrap;
 }
 
 .footer-links a {
